@@ -1,9 +1,10 @@
 # bics-work
 
-一次安装两个 AWS 技能和四个 MCP 服务。技能来自本机 CC Switch 的副本，包含 OO 的 QA、Dev 服务和日志组映射，适合在有权访问这些信息的环境中使用。请勿直接公开分发。
+一次安装三个技能和四个 MCP 服务。两个 AWS 技能来自 CC Switch，包含 OO 的 QA、Dev 服务和日志组映射，适合在有权访问这些信息的环境中使用。请勿直接公开分发。
 
 | 组件 | 用途 | 使用条件 |
 |---|---|---|
+| [git-commit](skills/git-commit/SKILL.md) | 起草中文 Conventional Commits 消息，按指定范围创建本地提交 | 可直接根据提供的 diff 写消息。操作仓库时需要 Git |
 | [query-oo-logs](skills/query-oo-logs/SKILL.md) | 只读查询 OO 的 CloudWatch 日志，按请求和业务动作还原流程 | AWS MCP 的 `run_script` 及目标账号相应的读取和查询权限 |
 | [aws-sdk-js-v3-usage](skills/aws-sdk-js-v3-usage/SKILL.md) | 编写 JavaScript 或 TypeScript 的 AWS SDK v3 代码 | 可独立阅读，附 11 份参考文档 |
 | [atlassian](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server) | 查询 Jira 工作项和 Confluence 页面 | 通过 OAuth 授权目标站点 |
@@ -44,6 +45,8 @@ codex mcp list
 
 | 试用 | Claude Code | Codex CLI |
 |---|---|---|
+| 只写提交信息 | `/bics-work:git-commit 根据暂存区写提交信息，关联 PROJ-123，不提交` | `$bics-work:git-commit 根据暂存区写提交信息，关联 PROJ-123，不提交` |
+| 创建本地提交 | `/bics-work:git-commit 只提交已暂存的改动` | `$bics-work:git-commit 只提交已暂存的改动` |
 | 用 SDK v3 列出 S3 对象 | `/bics-work:aws-sdk-js-v3-usage 用 TypeScript 分页列出 S3 对象` | `$bics-work:aws-sdk-js-v3-usage 用 TypeScript 分页列出 S3 对象` |
 | 检查日志映射，无需访问 AWS | `/bics-work:query-oo-logs 只根据映射说明 QA C 端使用的日志组，不发起查询` | `$bics-work:query-oo-logs 只根据映射说明 QA C 端使用的日志组，不发起查询` |
 
