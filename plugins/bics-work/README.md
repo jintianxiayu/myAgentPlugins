@@ -1,0 +1,55 @@
+# bics-work
+
+一次安装两个 AWS 技能和四个 MCP 服务。技能来自本机 CC Switch 的副本，包含 OO 的 QA、Dev 服务和日志组映射，适合在有权访问这些信息的环境中使用。请勿直接公开分发。
+
+| 组件 | 用途 | 使用条件 |
+|---|---|---|
+| [query-oo-logs](skills/query-oo-logs/SKILL.md) | 只读查询 OO 的 CloudWatch 日志，按请求和业务动作还原流程 | AWS MCP 的 `run_script` 及目标账号相应的读取和查询权限 |
+| [aws-sdk-js-v3-usage](skills/aws-sdk-js-v3-usage/SKILL.md) | 编写 JavaScript 或 TypeScript 的 AWS SDK v3 代码 | 可独立阅读，附 11 份参考文档 |
+| [atlassian](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server) | 查询 Jira 工作项和 Confluence 页面 | 通过 OAuth 授权目标站点 |
+| [aws-mcp](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html) | 通过本地代理访问 AWS MCP 的美东一区端点 | `uvx`、AWS 凭证及相应权限 |
+| [context7](https://context7.com/docs/resources/all-clients) | 查询库文档和代码示例 | 首次使用时通过 OAuth 登录 |
+| [sequential-thinking](https://github.com/modelcontextprotocol/servers/blob/main/src/sequentialthinking/README.md) | 提供分步分析工具 | Node.js 24+ 和 `npx` |
+
+## 安装
+
+在 **myAgentPlugins 仓库根目录**执行所选客户端的命令。已经注册本地市场时可以跳过第一行。
+
+### Claude Code
+
+```sh
+claude plugin marketplace add "$PWD"
+claude plugin install bics-work@my-agent-plugins
+claude plugin details bics-work@my-agent-plugins
+```
+
+只想临时试用时，运行 `claude --plugin-dir ./plugins/bics-work`。如果拿到的是 ZIP，将内容解压到名为 `bics-work` 的目录，确认其中直接包含 `plugin.json`、`mcp.json`、`.mcp.json` 和 `skills/`，然后把该目录传给 `--plugin-dir`。
+
+### Codex
+
+```sh
+codex plugin marketplace add "$PWD"
+codex plugin add bics-work@my-agent-plugins
+codex plugin list --marketplace my-agent-plugins
+codex mcp list
+```
+
+## 首次使用
+
+1. 确认启动客户端的环境能找到 `uvx` 和 `npx`。首次启动需联网下载代理和本地服务。如果下载耗时导致 AWS 服务启动超时，可先在终端运行 `uvx mcp-proxy-for-aws-cli@latest --help` 缓存依赖，再重开客户端。
+2. AWS 代理使用本机 AWS 凭证。先确认目标账号和所用身份。日志技能只要求只读操作，代理实际可调用的操作由 AWS 权限决定。日志查询会在本机私有临时目录保存原始日志，按敏感数据处理。
+3. Atlassian 使用 `https://mcp.atlassian.com/v2/mcp`。在 Claude Code 的 `/mcp` 中选择 `plugin:bics-work:atlassian`，或在终端运行 `codex mcp login atlassian`，按浏览器提示登录并选择要授权的站点。
+4. Context7 使用 `https://mcp.context7.com/mcp/oauth`。按客户端提示授权。Claude Code 可在 `/mcp` 中查看连接，Codex CLI 可用 `codex mcp login context7`。无需复制 CC Switch 中的 Authorization 请求头。
+5. 打开新会话，选择带有 `bics-work:` 前缀的技能。如果已经单独安装了同名技能或 MCP，检查当前客户端实际加载的来源，避免重复调用。
+
+| 试用 | Claude Code | Codex CLI |
+|---|---|---|
+| 用 SDK v3 列出 S3 对象 | `/bics-work:aws-sdk-js-v3-usage 用 TypeScript 分页列出 S3 对象` | `$bics-work:aws-sdk-js-v3-usage 用 TypeScript 分页列出 S3 对象` |
+| 检查日志映射，无需访问 AWS | `/bics-work:query-oo-logs 只根据映射说明 QA C 端使用的日志组，不发起查询` | `$bics-work:query-oo-logs 只根据映射说明 QA C 端使用的日志组，不发起查询` |
+
+## 维护和卸载
+
+- 技能源文件在 `skills/`，与 CC Switch 各自独立。服务配置只编辑 [mcp.json](mcp.json)，再从仓库根目录运行 `node scripts/marketplaces.mjs` 同步 Claude Code 配置和两个市场。
+- AWS 代理通过 [uvx](https://docs.astral.sh/uv/guides/tools/) 使用 `mcp-proxy-for-aws-cli@latest`，Sequential Thinking 通过 [npx](https://docs.npmjs.com/cli/v11/commands/npm-exec/) 使用 `@modelcontextprotocol/server-sequential-thinking@latest`。启动时解析版本，已运行的服务不会自动切换。上游更新可能改变兼容性。Atlassian 和 Context7 直接连接远程服务。
+- 归档包含技能和 MCP 启动配置，服务端、账号凭证和令牌均不随包分发。
+- 在 Claude Code 中运行 `claude plugin uninstall bics-work@my-agent-plugins`，在 Codex 中运行 `codex plugin remove bics-work@my-agent-plugins`。

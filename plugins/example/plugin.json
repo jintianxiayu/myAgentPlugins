@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "example",
+  "version": "0.1.0",
+  "description": "用一句问候检查 Agent 能否加载并调用插件。"
+}

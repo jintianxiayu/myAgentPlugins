@@ -1,0 +1,32 @@
+{
+  "name": "my-agent-plugins",
+  "interface": {
+    "displayName": "My Agent Plugins"
+  },
+  "plugins": [
+    {
+      "name": "bics-work",
+      "source": {
+        "source": "local",
+        "path": "./plugins/bics-work"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "example",
+      "source": {
+        "source": "local",
+        "path": "./plugins/example"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
