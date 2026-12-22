@@ -1,6 +1,6 @@
 # bics-work
 
-插件包含 Git 提交、CloudWatch 日志查询、AWS SDK 开发技能和四个 MCP 服务。日志技能内置 AWS 账号信息和 OO 的 Dev、QA、Prod 服务映射，适合在有权访问这些信息的环境中使用。请勿直接公开分发。
+插件包含 Git 提交、CloudWatch 日志查询、AWS SDK 开发技能和四个 MCP 服务。日志技能内置 AWS 账号信息、OO 的 Dev、QA、Prod 服务映射和 CHAGEE Prod 服务映射，适合在有权访问这些信息的环境中使用。请勿直接公开分发。
 
 | 组件 | 用途 | 使用条件 |
 |---|---|---|
@@ -50,14 +50,16 @@ codex mcp list
 | 用 SDK v3 列出 S3 对象 | `/bics-work:aws-sdk-js-v3-usage 用 TypeScript 分页列出 S3 对象` | `$bics-work:aws-sdk-js-v3-usage 用 TypeScript 分页列出 S3 对象` |
 | 检查日志映射，无需访问 AWS | `/bics-work:query-cloudwatch-logs 只根据映射说明 QA Beta C 端使用的日志组` | `$bics-work:query-cloudwatch-logs 只根据映射说明 QA Beta C 端使用的日志组` |
 | 对比两个环境 | `/bics-work:query-cloudwatch-logs 对比 OO QA 和 Prod 的 OMS 最近 5 分钟日志量` | `$bics-work:query-cloudwatch-logs 对比 OO QA 和 Prod 的 OMS 最近 5 分钟日志量` |
+| 查询 CHAGEE 生产日志 | `/bics-work:query-cloudwatch-logs 统计 CHAGEE Prod 的 order-api 最近 5 分钟日志量` | `$bics-work:query-cloudwatch-logs 统计 CHAGEE Prod 的 order-api 最近 5 分钟日志量` |
 
 ## CloudWatch 多账号查询
 
-[mcp.json](mcp.json) 通过 `--profile` 启用 [AWS MCP 多 profile 支持](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/multi-account-access.html)。请核对本机与[账号配置](skills/query-cloudwatch-logs/references/accounts.md)中的名称。第一个 profile 是代理的默认身份，本插件将生产只读身份放在首位。日志技能每次调用都显式指定 profile，并校验 STS 返回的账号。非生产 profile 具备 PowerUser 权限，技能的只读约束不会缩小其 IAM 权限。
+[mcp.json](mcp.json) 通过 `--profile` 启用 [AWS MCP 多 profile 支持](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/multi-account-access.html)。请核对本机与[账号配置](skills/query-cloudwatch-logs/references/accounts.md)中的名称。第一个 profile 是代理的默认身份，本插件将 OO 生产只读身份放在首位。日志技能每次调用都显式指定 profile，并校验 STS 返回的账号。非生产 profile 具备 PowerUser 权限，技能的只读约束不会缩小其 IAM 权限。
 
 如果本机使用不同名称，可在启动客户端前设置 `AWS_MCP_PROXY_PROFILES`（以空格分隔的 profile 列表，优先于启动参数），并在请求中说明对应的账号和 profile。修改代理配置后重启客户端，检查 `run_script` 是否提供 `aws_profile` 参数。升级后如果仍只看到旧技能，请刷新本地插件安装并开启新会话。
 
 - OO 的环境、别名和跨集群服务见 [OO 映射](skills/query-cloudwatch-logs/references/systems/oo/overview.md)。
+- CHAGEE 生产环境见 [chagee-prod 服务表](skills/query-cloudwatch-logs/references/systems/chagee/chagee-prod.md)。若已设置 `AWS_MCP_PROXY_PROFILES`，请将 `982081057976_Cloudwatch_ECS` 加入该列表。
 - 查询其他系统时可以给出账号、区域和服务名或日志组。例如“在 nonprod 的 us-east-1 列出 pos-one-qa 集群的服务及日志组，只查元数据”。无需预先创建映射文件。
 
 ## 维护和卸载

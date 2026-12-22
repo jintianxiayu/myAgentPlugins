@@ -3,7 +3,8 @@
 | 账号别名 | AWS 账号 ID | 本机 profile | 默认 Region |
 |---|---|---|---|
 | nonprod | `167705682037` | `167705682037_AWSPowerUserAccess` | `us-east-1` |
-| prod | `818572936382` | `818572936382_ReadOnly-CloudWatch-Access` | `us-east-1` |
+| oo-prod | `818572936382` | `818572936382_ReadOnly-CloudWatch-Access` | `us-east-1` |
+| chagee-prod | `982081057976` | `982081057976_Cloudwatch_ECS` | `us-east-1` |
 
 环境归属由业务系统映射或用户指定。其他系统可能有不同的部署关系。使用用户明确提供的其他账号、profile 和 Region 时同样核验身份。日志组 ARN 中的账号和 Region 必须与目标一致。默认 Region 只用于缺省位置，ECS 的日志投递区域以 `awslogs-region` 为准。
 

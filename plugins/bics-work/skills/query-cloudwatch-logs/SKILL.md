@@ -1,6 +1,6 @@
 ---
 name: query-cloudwatch-logs
-description: 只读查询 AWS CloudWatch Logs，按账号、环境、服务或日志组定位日志，支持 ECS 服务发现、关键词与关联 ID 检索、异常统计和跨服务追踪。内置 OO Dev、QA、Prod 的 C 端、Beta、Dashboard、OMS、Order API 等映射，可按订单还原业务流程。
+description: 只读查询 AWS CloudWatch Logs，按账号、环境、服务或日志组定位日志，支持 ECS 服务发现、关键词与关联 ID 检索、异常统计和跨服务追踪。内置 OO Dev、QA、Prod 和 CHAGEE Prod 的服务映射，可查 C 端、Beta、Dashboard、OMS、Order API、Adapter 等日志并按订单还原业务流程。
 ---
 
 # 查询 CloudWatch 日志
@@ -10,7 +10,8 @@ description: 只读查询 AWS CloudWatch Logs，按账号、环境、服务或�
 ## 1. 确定范围与身份
 
 - 从用户请求和已有上下文确定环境、系统、服务或日志组、时间与目标。用户只问已知映射时，直接查本地参考文件，不访问 AWS。
-- 涉及 OO（含 C 端、QA Beta、订单排查）时，先读 [OO 环境和服务](references/systems/oo/overview.md)，按需打开对应集群的映射。其他系统可直接指定账号、Region、集群、服务或日志组，无需预先登记服务。
+- 按业务系统和环境选择映射。OO（含 C 端、QA Beta）见 [OO 环境和服务](references/systems/oo/overview.md)。CHAGEE（霸王茶姬）生产环境或 `chagee-prod` 集群见 [CHAGEE Prod 服务表](references/systems/chagee/chagee-prod.md)。其他系统可直接指定账号、Region、集群、服务或日志组，无需预先登记服务。
+- OO 与 CHAGEE 的 Prod 位于不同账号。仅说“Prod 的 order-api”且上下文无法确定系统时，先确认是 OO 还是 CHAGEE。用户明确要求对比时分别查询。
 - 访问 AWS 前，按 [账号与身份](references/accounts.md) 选择 profile 并用 STS 校验。多个目标分别核验。缺少必要范围、候选不唯一或信息冲突时，列出候选和差异，只询问无法推断的部分。不要默认选择生产环境或扫描所有账号。
 
 ## 2. 定位日志来源

@@ -6,7 +6,7 @@
 |---|---|---|
 | Dev（开发） | nonprod | [dev-oo](dev-oo.md) |
 | QA（测试） | nonprod | [performance-oo](performance-oo.md) |
-| Prod（生产、线上） | prod | [oo2-prod](oo2-prod.md) |
+| Prod（生产、线上） | oo-prod | [oo2-prod](oo2-prod.md) |
 
 - 精确匹配服务名或别名，可忽略大小写、空格和可选的“服务”后缀。未指定变体的 C 端、Dashboard 查对应常规服务。Beta、NG、GMB、前端是独立目标，QA Beta 和 Prod Beta 仍使用各自环境的集群。缺少对应变体时先核实，不自动改查常规服务。
 - Dev 和 QA 共用部署在 `performance-oo` 的 `order-api-service`，都查 `/ecs/performance-order-api`。只查一个环境时，用已核实的请求来源标记过滤，不能靠任务 ID 区分。同查两者时整组只查一次。Prod 的 `order-api` 单独部署。

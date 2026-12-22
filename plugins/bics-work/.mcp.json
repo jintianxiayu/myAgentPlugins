@@ -12,7 +12,8 @@
         "https://aws-mcp.us-east-1.api.aws/mcp",
         "--profile",
         "818572936382_ReadOnly-CloudWatch-Access",
-        "167705682037_AWSPowerUserAccess"
+        "167705682037_AWSPowerUserAccess",
+        "982081057976_Cloudwatch_ECS"
       ]
     },
     "context7": {

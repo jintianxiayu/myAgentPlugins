@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bics-work",
-  "version": "0.3.0",
-  "description": "生成中文 Git 提交信息、按指定范围提交代码、跨账号查询 CloudWatch 日志并辅助 AWS SDK for JavaScript v3 开发。内置 OO 环境映射，集成 Atlassian、AWS、Context7 和 Sequential Thinking。"
+  "version": "0.4.0",
+  "description": "生成中文 Git 提交信息、按指定范围提交代码、跨账号查询 CloudWatch 日志并辅助 AWS SDK for JavaScript v3 开发。内置 OO 和 CHAGEE 环境映射，集成 Atlassian、AWS、Context7 和 Sequential Thinking。"
 }
