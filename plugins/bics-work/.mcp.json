@@ -9,7 +9,10 @@
       "command": "uvx",
       "args": [
         "mcp-proxy-for-aws-cli@latest",
-        "https://aws-mcp.us-east-1.api.aws/mcp"
+        "https://aws-mcp.us-east-1.api.aws/mcp",
+        "--profile",
+        "818572936382_ReadOnly-CloudWatch-Access",
+        "167705682037_AWSPowerUserAccess"
       ]
     },
     "context7": {
