@@ -1,10 +1,11 @@
 # bics-work
 
-插件包含 Git 提交、CloudWatch 日志查询、AWS SDK 开发技能和四个 MCP 服务。日志技能内置 AWS 账号信息、OO 的 Dev、QA、Prod 服务映射和 CHAGEE Prod 服务映射，适合在有权访问这些信息的环境中使用。请勿直接公开分发。
+插件包含 Git 提交、迭代分支创建、CloudWatch 日志查询、AWS SDK 开发技能和四个 MCP 服务。日志技能内置 AWS 账号信息、OO 的 Dev、QA、Prod 服务映射和 CHAGEE Prod 服务映射，适合在有权访问这些信息的环境中使用。请勿直接公开分发。
 
 | 组件 | 用途 | 使用条件 |
 |---|---|---|
 | [git-commit](skills/git-commit/SKILL.md) | 起草中文 Conventional Commits 消息，按指定范围创建本地提交 | 可直接根据提供的 diff 写消息。操作仓库时需要 Git |
+| [create-iteration-branches](skills/create-iteration-branches/SKILL.md) | 按版本为指定仓库批量创建或检查远端 preview 和 release 分支 | Node.js 20+、Git 和本地仓库。创建时需要 origin 的分支创建权限 |
 | [query-cloudwatch-logs](skills/query-cloudwatch-logs/SKILL.md) | 跨账号查询 CloudWatch 日志，动态发现 ECS 服务，统计异常并按关联 ID 追踪业务流程 | AWS MCP 的 `run_script` 和 `aws_profile`，或本机 boto3。需要目标账号的相应读取和查询权限 |
 | [aws-sdk-js-v3-usage](skills/aws-sdk-js-v3-usage/SKILL.md) | 编写 JavaScript 或 TypeScript 的 AWS SDK v3 代码 | 可独立阅读，附 11 份参考文档 |
 | [atlassian](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server) | 查询 Jira 工作项和 Confluence 页面 | 通过 OAuth 授权目标站点 |
@@ -47,10 +48,26 @@ codex mcp list
 |---|---|---|
 | 只写提交信息 | `/bics-work:git-commit 根据暂存区写提交信息，关联 PROJ-123，不提交` | `$bics-work:git-commit 根据暂存区写提交信息，关联 PROJ-123，不提交` |
 | 创建本地提交 | `/bics-work:git-commit 只提交已暂存的改动` | `$bics-work:git-commit 只提交已暂存的改动` |
+| 只预览迭代分支 | `/bics-work:create-iteration-branches 只检查 v1.2.3 的 shop-a 和 shop-b` | `$bics-work:create-iteration-branches 只检查 v1.2.3 的 shop-a 和 shop-b` |
 | 用 SDK v3 列出 S3 对象 | `/bics-work:aws-sdk-js-v3-usage 用 TypeScript 分页列出 S3 对象` | `$bics-work:aws-sdk-js-v3-usage 用 TypeScript 分页列出 S3 对象` |
 | 检查日志映射，无需访问 AWS | `/bics-work:query-cloudwatch-logs 只根据映射说明 QA Beta C 端使用的日志组` | `$bics-work:query-cloudwatch-logs 只根据映射说明 QA Beta C 端使用的日志组` |
 | 对比两个环境 | `/bics-work:query-cloudwatch-logs 对比 OO QA 和 Prod 的 OMS 最近 5 分钟日志量` | `$bics-work:query-cloudwatch-logs 对比 OO QA 和 Prod 的 OMS 最近 5 分钟日志量` |
 | 查询 CHAGEE 生产日志 | `/bics-work:query-cloudwatch-logs 统计 CHAGEE Prod 的 order-api 最近 5 分钟日志量` | `$bics-work:query-cloudwatch-logs 统计 CHAGEE Prod 的 order-api 最近 5 分钟日志量` |
+
+## 创建迭代分支
+
+版本确定后，在会话里说「为 shop-a 和 shop-b 创建 v3.9.36.8 的迭代分支」。也可用 `$bics-work:create-iteration-branches v3.9.36.8 shop-a shop-b`。每次指定本轮参与的仓库，可用名称或本地根目录。只想查看现状时加上「只检查」。
+
+每个仓库独立读取自己的远端 `auto-deploy-production`，从同一个提交创建 `preview/v3.9.36.8` 和 `release/v3.9.36.8`。已存在的分支保持原样。脚本不切换本地分支，也不发起或合并 PR。远端已有的流水线仍可能因新分支而触发。
+
+也可以从插件源码根目录（含 `plugin.json`）运行下列命令。第一条只读，第二条会在指定远端创建分支。
+
+```sh
+node skills/create-iteration-branches/scripts/create.mjs v1.2.3 /path/to/shop-a /path/to/shop-b
+node skills/create-iteration-branches/scripts/create.mjs --apply v1.2.3 /path/to/shop-a /path/to/shop-b
+```
+
+脚本优先在同一仓库内原子推送。远端明确不支持时，仍要求每个待建分支都不存在。单个仓库失败不影响其他仓库，批次会返回非零退出码。根据回查结果处理失败项后，用原版本重试即可补齐缺少的分支。
 
 ## CloudWatch 多账号查询
 

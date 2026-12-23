@@ -4,7 +4,7 @@
 
 | 插件 | 内容 |
 |---|---|
-| [bics-work](plugins/bics-work/README.md) | 中文 Git 提交、跨账号 CloudWatch 日志查询（含 OO Dev、QA、Prod 及 CHAGEE Prod）和 AWS SDK for JavaScript v3 开发指南。另含 Atlassian、AWS MCP、Context7 和 Sequential Thinking。 |
+| [bics-work](plugins/bics-work/README.md) | 中文 Git 提交、批量创建迭代分支、跨账号 CloudWatch 日志查询（含 OO Dev、QA、Prod 及 CHAGEE Prod）和 AWS SDK for JavaScript v3 开发指南。另含 Atlassian、AWS MCP、Context7 和 Sequential Thinking。 |
 | [example](plugins/example/plugin.json) | 最小示例，用 [hello](plugins/example/skills/hello/SKILL.md) 测试插件是否加载。 |
 
 以下命令均从仓库根目录运行。安装工作插件请看 [bics-work 安装说明](plugins/bics-work/README.md#安装)，下文以 example 演示。
